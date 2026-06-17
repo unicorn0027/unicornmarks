@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102a43">
+    <title>Teacher Marks Register</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <section class="intro" id="intro" aria-label="Opening animation">
+        <div class="intro-mark">
+          <div class="intro-pages" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <p>Teacher Marks Register</p>
+        </div>
+      </section>
+
+      <main class="screen" id="homeScreen">
+        <header class="home-header">
+          <div>
+            <p class="eyebrow">Digital marks entry</p>
+            <h1>Teacher Marks Register</h1>
+          </div>
+          <div class="status-pill" id="installStatus">Ready</div>
+        </header>
+
+        <section class="year-grid" aria-label="Choose year">
+          <button class="year-card" data-year="1st Year">
+            <span class="year-number">01</span>
+            <strong>1st Year</strong>
+          </button>
+          <button class="year-card" data-year="2nd Year">
+            <span class="year-number">02</span>
+            <strong>2nd Year</strong>
+          </button>
+          <button class="year-card" data-year="3rd Year">
+            <span class="year-number">03</span>
+            <strong>3rd Year</strong>
+          </button>
+          <button class="year-card" data-year="4th Year">
+            <span class="year-number">04</span>
+            <strong>4th Year</strong>
+          </button>
+        </section>
+      </main>
+
+      <main class="screen register-screen hidden" id="registerScreen">
+        <header class="register-header">
+          <button class="icon-button" id="backButton" type="button" aria-label="Back to home">
+            <span aria-hidden="true">&lt;</span>
+          </button>
+          <div>
+            <p class="eyebrow">Marks entry</p>
+            <h1 id="yearTitle">1st Year</h1>
+          </div>
+          <button class="icon-button" id="saveButton" type="button" aria-label="Save marks">
+            <span aria-hidden="true">OK</span>
+          </button>
+        </header>
+
+        <section class="controls" aria-label="Register controls">
+          <label class="field">
+            <span>Subject</span>
+            <input id="subjectInput" type="text" placeholder="Enter subject">
+          </label>
+          <button class="voice-button" id="voiceButton" type="button">
+            <span class="voice-dot" aria-hidden="true"></span>
+            Voice
+          </button>
+        </section>
+
+        <section class="voice-panel no-print" id="voicePanel" aria-live="polite">
+          <strong id="voiceState">Voice is off</strong>
+          <p id="voiceText">Say a mark like "24", say "roll 5 24", or say "roll 5 absent".</p>
+        </section>
+
+        <section class="table-wrap" aria-label="Student marks table">
+          <table>
+            <thead>
+              <tr>
+                <th>Roll No.</th>
+                <th>Student Name</th>
+                <th>Marks / 30</th>
+                <th>Marks / 15</th>
+              </tr>
+            </thead>
+            <tbody id="studentRows"></tbody>
+          </table>
+        </section>
+
+        <section class="result-summary" aria-label="Result summary">
+          <div>
+            <span>Number of student present</span>
+            <strong id="presentCount">0</strong>
+          </div>
+          <div>
+            <span>Number of student absent</span>
+            <strong id="absentCount">0</strong>
+          </div>
+          <div>
+            <span>Number of student passed</span>
+            <strong id="passedCount">0</strong>
+          </div>
+          <div>
+            <span>Number of student failed</span>
+            <strong id="failedCount">0</strong>
+          </div>
+          <div>
+            <span>Total student</span>
+            <strong id="totalCount">0</strong>
+          </div>
+          <div>
+            <span>Result in percent</span>
+            <strong id="resultPercent">0%</strong>
+          </div>
+        </section>
+
+        <footer class="action-bar no-print">
+          <button class="secondary-button" id="exportButton" type="button">Export CSV</button>
+          <button class="secondary-button" id="pdfButton" type="button">Get PDF</button>
+          <button class="danger-button" id="clearButton" type="button">Clear Marks</button>
+        </footer>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
